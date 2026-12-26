@@ -219,6 +219,8 @@
       transition: transform 0.25s ease, box-shadow 0.3s ease;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02);
       border: 1px solid rgba(23, 23, 23, 0.03);
+      display: flex;
+      flex-direction: column;
     }
 
     .product-card:hover {
@@ -226,28 +228,98 @@
       box-shadow: 0 24px 30px -12px rgba(0, 0, 0, 0.1);
     }
 
-    .product-image {
+    /* multi-image gallery inside card */
+    .product-gallery {
+      position: relative;
       aspect-ratio: 1 / 1;
       background-color: #f5f5f5;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .product-image img {
+    .product-images {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .product-images img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      flex-shrink: 0;
     }
 
-    .product-card:hover .product-image img {
-      transform: scale(1.03);
+    /* small navigation dots */
+    .gallery-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .gallery-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .gallery-dots span.active {
+      background-color: #171717;
+      border-color: #171717;
+      transform: scale(1.2);
+    }
+
+    /* arrow buttons (appear on hover, optional) */
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.8);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      color: #171717;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card:hover .gallery-arrow {
+      opacity: 1;
+    }
+
+    .gallery-arrow.left {
+      left: 10px;
+    }
+
+    .gallery-arrow.right {
+      right: 10px;
+    }
+
+    .gallery-arrow:hover {
+      background-color: #FFFFFF;
     }
 
     .product-info {
       padding: 1.3rem 1.2rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     .product-category {
@@ -261,23 +333,50 @@
     .product-name {
       font-size: 1.2rem;
       font-weight: 500;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.4rem;
       color: #171717;
     }
 
-    .product-desc {
-      font-size: 0.9rem;
-      color: #4a4a4a;
-      margin-bottom: 0.9rem;
-      line-height: 1.4;
-      min-height: 2.8em;
+    /* COLOR SWATCHES */
+    .product-colors {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
     }
+
+    .color-label {
+      font-size: 0.8rem;
+      color: #6b6b6b;
+      margin-right: 0.2rem;
+    }
+
+    .color-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: transform 0.15s;
+      cursor: default;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.2);
+    }
+
+    .color-swatch.black { background-color: #171717; }
+    .color-swatch.white { background-color: #FFFFFF; border: 1px solid #ccc; }
+    .color-swatch.green { background-color: #4CAF50; } /* grass green */
+    .color-swatch.red { background-color: #FF3B30; } /* scarlet red */
 
     .product-price {
       font-size: 1.1rem;
       font-weight: 550;
       color: #171717;
       letter-spacing: -0.01em;
+      margin-top: auto;
     }
 
     /* customization notice */
@@ -302,24 +401,6 @@
       margin: 0 auto 2rem;
       color: #3e3e3e;
       font-size: 1.05rem;
-    }
-
-    /* ---------- ABOUT ---------- */
-    .about-section {
-      background-color: #FFFFFF;
-      border-radius: 32px;
-      padding: 3.5rem 3rem;
-      margin: 3rem 0;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
-    }
-
-    .about-section p {
-      max-width: 800px;
-      margin: 0 auto;
-      font-size: 1.15rem;
-      color: #2c2c2c;
-      text-align: center;
-      line-height: 1.7;
     }
 
     /* ---------- CONTACT ---------- */
@@ -573,10 +654,6 @@
         padding: 0 1.5rem;
       }
 
-      .about-section {
-        padding: 2rem 1.5rem;
-      }
-
       .custom-notice {
         padding: 2rem 1.5rem;
       }
@@ -622,19 +699,6 @@
       }
     }
 
-    /* image placeholders – real images would be used in production */
-    .product-image img,
-    .hero-image img {
-      background: linear-gradient(145deg, #e0e0e0, #f5f5f5);
-      /* in production, real product photos go here */
-    }
-
-    /* small utility */
-    .text-center {
-      text-align: center;
-    }
-
-    /* smooth scroll offset for sticky header */
     section[id] {
       scroll-margin-top: 90px;
     }
@@ -650,7 +714,6 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
       <li><a href="#products">Products</a></li>
-      <li><a href="#about">About Us</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -659,16 +722,15 @@
   <section id="home" class="hero">
     <div class="container hero-grid">
       <div class="hero-content">
-        <h1>NLM krypto.</h1>
-        <p>nlm ko khant mmsp lee 3d printing</p>
+        <h1>Turning Ideas Into Reality.</h1>
+        <p>Precision 3D printing for custom and ready-made products. Bring your ideas to life with KRYPTO.</p>
         <div class="btn-group">
           <a href="#products" class="btn btn-primary">Explore Products</a>
           <a href="#contact" class="btn btn-outline">Contact Us</a>
         </div>
       </div>
       <div class="hero-image">
-        <!-- high-quality visual of 3D-printed objects -->
-        <img src="3D.jpeg" alt="3D printed objects showcase" loading="eager">
+        <img src="3D printer.jpeg" alt="3D printed objects showcase" loading="eager">
       </div>
     </div>
   </section>
@@ -680,100 +742,244 @@
         <h2>Our Products</h2>
       </div>
       <div class="product-grid">
+
         <!-- product 1 -->
-        <div class="product-card">
-          <div class="product-image">
-            <img src="j.jpeg" alt="3D Printed Phone Stand" loading="lazy">
+        <div class="product-card" data-product="1">
+          <div class="product-gallery">
+            <div class="product-images" id="gallery1">
+              <img src="bm.jpeg" alt="3D Printed Phone Stand - view 1">
+              <img src="bm.jpeg" alt="3D Printed Phone Stand - view 2">
+              <img src="bm.jpeg" alt="3D Printed Phone Stand - view 3">
+            </div>
+            <button class="gallery-arrow left" onclick="moveGallery(1, -1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="gallery-arrow right" onclick="moveGallery(1, 1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="gallery-dots" id="dots1">
+              <span class="active" onclick="setGallery(1, 0)"></span>
+              <span onclick="setGallery(1, 1)"></span>
+              <span onclick="setGallery(1, 2)"></span>
+            </div>
           </div>
           <div class="product-info">
-            <div class="product-category">keychain</div>
-            <div class="product-name">lee name</div>
-            <div class="product-desc">lee description</div>
-            <div class="product-price">฿50</div>
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Book Mark</div>
+            <div class="product-colors">
+              <span class="color-label">Colors:</span>
+              <span class="color-swatch black" title="Black"></span>
+              <span class="color-swatch white" title="White"></span>
+              <span class="color-swatch green" title="Grass Green"></span>
+              <span class="color-swatch red" title="Scarlet Red"></span>
+            </div>
+            <div class="product-price">฿ 20</div>
           </div>
         </div>
+
         <!-- product 2 -->
-        <div class="product-card">
-          <div class="product-image">
-            <img src="je.jpeg" alt="Customized Keychain" loading="lazy">
+        <div class="product-card" data-product="2">
+          <div class="product-gallery">
+            <div class="product-images" id="gallery2">
+              <img src="b.jpeg" alt="Customized Keychain - view 1">
+              <img src="b.jpeg" alt="Customized Keychain - view 2">
+              <img src="b.jpeg" alt="Customized Keychain - view 3">
+            </div>
+            <button class="gallery-arrow left" onclick="moveGallery(2, -1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="gallery-arrow right" onclick="moveGallery(2, 1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="gallery-dots" id="dots2">
+              <span class="active" onclick="setGallery(2, 0)"></span>
+              <span onclick="setGallery(2, 1)"></span>
+              <span onclick="setGallery(2, 2)"></span>
+            </div>
           </div>
           <div class="product-info">
-            <div class="product-category">keychain</div>
-            <div class="product-name">lee name</div>
-            <div class="product-desc">lee description</div>
-            <div class="product-price">฿50</div>
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Book Mark</div>
+            <div class="product-colors">
+              <span class="color-label">Colors:</span>
+              <span class="color-swatch black" title="Black"></span>
+              <span class="color-swatch white" title="White"></span>
+              <span class="color-swatch green" title="Grass Green"></span>
+              <span class="color-swatch red" title="Scarlet Red"></span>
+            </div>
+            <div class="product-price">฿ 20</div>
           </div>
         </div>
+
         <!-- product 3 -->
-        <div class="product-card">
-          <div class="product-image">
-            <img src="jlu.jpeg" alt="Desk Organizer" loading="lazy">
+        <div class="product-card" data-product="3">
+          <div class="product-gallery">
+            <div class="product-images" id="gallery3">
+              <img src="cod.jpeg" alt="Desk Organizer - view 1">
+              <img src="cod.jpeg" alt="Desk Organizer - view 2">
+              <img src="cod.jpeg" alt="Desk Organizer - view 3">
+            </div>
+            <button class="gallery-arrow left" onclick="moveGallery(3, -1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="gallery-arrow right" onclick="moveGallery(3, 1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="gallery-dots" id="dots3">
+              <span class="active" onclick="setGallery(3, 0)"></span>
+              <span onclick="setGallery(3, 1)"></span>
+              <span onclick="setGallery(3, 2)"></span>
+            </div>
           </div>
           <div class="product-info">
-            <div class="product-category">keychain</div>
-            <div class="product-name">lee name</div>
-            <div class="product-desc">lee description</div>
-            <div class="product-price">฿50</div>
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Keychain</div>
+            <div class="product-colors">
+              <span class="color-label">Colors:</span>
+              <span class="color-swatch black" title="Black"></span>
+              <span class="color-swatch white" title="White"></span>
+              <span class="color-swatch green" title="Grass Green"></span>
+              <span class="color-swatch red" title="Scarlet Red"></span>
+            </div>
+            <div class="product-price">฿ 40</div>
           </div>
         </div>
+
         <!-- product 4 -->
-        <div class="product-card">
-          <div class="product-image">
-            <img src="jluc.jpeg" alt="Miniature Figures" loading="lazy">
+        <div class="product-card" data-product="4">
+          <div class="product-gallery">
+            <div class="product-images" id="gallery4">
+              <img src="ilj.jpeg" alt="Miniature Figures - view 1">
+              <img src="ilj.jpeg" alt="Miniature Figures - view 2">
+              <img src="ilj.jpeg" alt="Miniature Figures - view 3">
+            </div>
+            <button class="gallery-arrow left" onclick="moveGallery(4, -1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="gallery-arrow right" onclick="moveGallery(4, 1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="gallery-dots" id="dots4">
+              <span class="active" onclick="setGallery(4, 0)"></span>
+              <span onclick="setGallery(4, 1)"></span>
+              <span onclick="setGallery(4, 2)"></span>
+            </div>
           </div>
           <div class="product-info">
-            <div class="product-category">Clicker</div>
-            <div class="product-name">lee name</div>
-            <div class="product-desc">lee description</div>
-            <div class="product-price">฿50</div>
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Keychain</div>
+            <div class="product-colors">
+              <span class="color-label">Colors:</span>
+              <span class="color-swatch black" title="Black"></span>
+              <span class="color-swatch white" title="White"></span>
+              <span class="color-swatch green" title="Grass Green"></span>
+              <span class="color-swatch red" title="Scarlet Red"></span>
+            </div>
+            <div class="product-price">฿ 50</div>
           </div>
         </div>
+
         <!-- product 5 -->
-        <div class="product-card">
-          <div class="product-image">
-            <img src="b.jpeg" alt="Decorative Vase" loading="lazy">
+        <div class="product-card" data-product="5">
+          <div class="product-gallery">
+            <div class="product-images" id="gallery5">
+              <img src="j.jpeg" alt="Decorative Vase - view 1">
+              <img src="j.jpeg" alt="Decorative Vase - view 2">
+              <img src="j.jpeg" alt="Decorative Vase - view 3">
+            </div>
+            <button class="gallery-arrow left" onclick="moveGallery(5, -1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="gallery-arrow right" onclick="moveGallery(5, 1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="gallery-dots" id="dots5">
+              <span class="active" onclick="setGallery(5, 0)"></span>
+              <span onclick="setGallery(5, 1)"></span>
+              <span onclick="setGallery(5, 2)"></span>
+            </div>
           </div>
           <div class="product-info">
-            <div class="product-category">Bookmark</div>
-            <div class="product-name">lee name</div>
-            <div class="product-desc">lee description</div>
-            <div class="product-price">฿50</div>
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Keychain</div>
+            <div class="product-colors">
+              <span class="color-label">Colors:</span>
+              <span class="color-swatch black" title="Black"></span>
+              <span class="color-swatch white" title="White"></span>
+              <span class="color-swatch green" title="Grass Green"></span>
+              <span class="color-swatch red" title="Scarlet Red"></span>
+            </div>
+            <div class="product-price">฿ 50</div>
           </div>
         </div>
+
         <!-- product 6 -->
-        <div class="product-card">
-          <div class="product-image">
-            <img src="bm.jpeg" alt="Cable Organizer" loading="lazy">
+        <div class="product-card" data-product="6">
+          <div class="product-gallery">
+            <div class="product-images" id="gallery6">
+              <img src="je.jpeg" alt="Cable Organizer - view 1">
+              <img src="je.jpeg" alt="Cable Organizer - view 2">
+              <img src="je.jpeg" alt="Cable Organizer - view 3">
+            </div>
+            <button class="gallery-arrow left" onclick="moveGallery(6, -1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="gallery-arrow right" onclick="moveGallery(6, 1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="gallery-dots" id="dots6">
+              <span class="active" onclick="setGallery(6, 0)"></span>
+              <span onclick="setGallery(6, 1)"></span>
+              <span onclick="setGallery(6, 2)"></span>
+            </div>
           </div>
           <div class="product-info">
-            <div class="product-category">Bookmark</div>
-            <div class="product-name">lee name</div>
-            <div class="product-desc">lee description</div>
-            <div class="product-price">฿50</div>
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Keychain</div>
+            <div class="product-colors">
+              <span class="color-label">Colors:</span>
+              <span class="color-swatch black" title="Black"></span>
+              <span class="color-swatch white" title="White"></span>
+              <span class="color-swatch green" title="Grass Green"></span>
+              <span class="color-swatch red" title="Scarlet Red"></span>
+            </div>
+            <div class="product-price">฿ 40</div>
           </div>
         </div>
+
         <!-- product 7 -->
-        <div class="product-card">
-          <div class="product-image">
-            <img src="cod.jpeg" alt="Headphone Stand" loading="lazy">
+        <div class="product-card" data-product="7">
+          <div class="product-gallery">
+            <div class="product-images" id="gallery7">
+              <img src="jlu.jpeg" alt="Headphone Stand - view 1">
+              <img src="jlu.jpeg" alt="Headphone Stand - view 2">
+              <img src="jlu.jpeg" alt="Headphone Stand - view 3">
+            </div>
+            <button class="gallery-arrow left" onclick="moveGallery(7, -1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="gallery-arrow right" onclick="moveGallery(7, 1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="gallery-dots" id="dots7">
+              <span class="active" onclick="setGallery(7, 0)"></span>
+              <span onclick="setGallery(7, 1)"></span>
+              <span onclick="setGallery(7, 2)"></span>
+            </div>
           </div>
           <div class="product-info">
-            <div class="product-category">keychain</div>
-            <div class="product-name">lee name</div>
-            <div class="product-desc">lee description</div>
-            <div class="product-price">฿50</div>
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Keychain</div>
+            <div class="product-colors">
+              <span class="color-label">Colors:</span>
+              <span class="color-swatch black" title="Black"></span>
+              <span class="color-swatch white" title="White"></span>
+              <span class="color-swatch green" title="Grass Green"></span>
+              <span class="color-swatch red" title="Scarlet Red"></span>
+            </div>
+            <div class="product-price">฿ 40</div>
           </div>
         </div>
+
         <!-- product 8 -->
-        <div class="product-card">
-          <div class="product-image">
-            <img src="ilj.jpeg" alt="Custom Nameplate" loading="lazy">
+        <div class="product-card" data-product="8">
+          <div class="product-gallery">
+            <div class="product-images" id="gallery8">
+              <img src="jluc.jpeg" alt="Custom Nameplate - view 1">
+              <img src="jluc.jpeg" alt="Custom Nameplate - view 2">
+              <img src="jluc.jpeg" alt="Custom Nameplate - view 3">
+            </div>
+            <button class="gallery-arrow left" onclick="moveGallery(8, -1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="gallery-arrow right" onclick="moveGallery(8, 1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="gallery-dots" id="dots8">
+              <span class="active" onclick="setGallery(8, 0)"></span>
+              <span onclick="setGallery(8, 1)"></span>
+              <span onclick="setGallery(8, 2)"></span>
+            </div>
           </div>
           <div class="product-info">
-            <div class="product-category">keychain</div>
-            <div class="product-name">lee name</div>
-            <div class="product-desc">lee description</div>
-            <div class="product-price">฿50</div>
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Clicker</div>
+            <div class="product-colors">
+              <span class="color-label">Colors:</span>
+              <span class="color-swatch black" title="Black"></span>
+              <span class="color-swatch white" title="White"></span>
+              <span class="color-swatch green" title="Grass Green"></span>
+              <span class="color-swatch red" title="Scarlet Red"></span>
+            </div>
+            <div class="product-price">฿ 80</div>
           </div>
         </div>
       </div>
@@ -783,16 +989,6 @@
         <h3>Made Just for You.</h3>
         <p>Looking for something different? Most of our products can be customized to match your preferences. Choose your preferred colors, sizes, designs, or even bring your own ideas. Contact us to discuss your custom 3D printing project.</p>
         <a href="#contact" class="btn btn-primary">Request a Custom Design</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT SECTION -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="about-section">
-        <h2 class="text-center" style="margin-bottom: 1.5rem;">About KRYPTO</h2>
-        <p>Krypto is a dog.</p>
       </div>
     </div>
   </section>
@@ -809,7 +1005,7 @@
           </div>
           <div class="contact-item">
             <i class="fas fa-envelope"></i>
-            <a href="mailto:hello@krypto3d.com">mmsp@krypto3d.com</a>
+            <a href="mailto:hello@krypto3d.com">info@krypto3d.com</a>
           </div>
           <div class="contact-item">
             <i class="fab fa-instagram"></i>
@@ -817,7 +1013,7 @@
           </div>
           <div class="contact-item">
             <i class="fab fa-facebook-f"></i>
-            <a href="https://facebook.com/krypto3d" target="_blank" rel="noopener">mmsp.krypto3d</a>
+            <a href="https://facebook.com/krypto3d" target="_blank" rel="noopener">krypto3d</a>
           </div>
         </div>
         <div class="contact-form">
@@ -850,11 +1046,10 @@
           <p>Turning ideas into reality with precision 3D printing. Custom designs and ready-made products.</p>
         </div>
         <div>
-          <h4>Quick Links</h4>
+          <h4>Links</h4>
           <ul class="footer-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#products">Products</a></li>
-            <li><a href="#about">About Us</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
@@ -866,7 +1061,7 @@
           </div>
           <div class="footer-contact-item">
             <i class="fas fa-envelope"></i>
-            <a href="mailto:hello@krypto3d.com">mmsp@krypto3d.com</a>
+            <a href="mailto:hello@krypto3d.com">info@krypto3d.com</a>
           </div>
           <div class="footer-contact-item">
             <i class="fab fa-instagram"></i>
@@ -874,17 +1069,17 @@
           </div>
           <div class="footer-contact-item">
             <i class="fab fa-facebook-f"></i>
-            <a href="https://facebook.com/krypto3d" target="_blank">mmsp.krypto3d</a>
+            <a href="https://facebook.com/krypto3d" target="_blank">krypto3d</a>
           </div>
         </div>
       </div>
       <div class="copyright">
-        © 2026 KRYPTO. 
+        © 2026 KRYPTO
       </div>
     </div>
   </footer>
 
-  <!-- mobile menu toggle & form validation -->
+  <!-- scripts -->
   <script>
     (function() {
       // mobile hamburger
@@ -895,7 +1090,6 @@
           e.stopPropagation();
           navLinks.classList.toggle('active');
         });
-        // close menu on link click (optional)
         document.querySelectorAll('.nav-links a').forEach(link => {
           link.addEventListener('click', () => {
             navLinks.classList.remove('active');
@@ -903,7 +1097,7 @@
         });
       }
 
-      // contact form validation (prevent default, show alert)
+      // contact form
       const form = document.getElementById('contactForm');
       if (form) {
         form.addEventListener('submit', function(e) {
@@ -916,7 +1110,6 @@
             alert('Please fill in all fields.');
             return;
           }
-          // simple email check
           if (!email.includes('@') || !email.includes('.')) {
             alert('Please enter a valid email address.');
             return;
@@ -926,6 +1119,40 @@
         });
       }
     })();
+
+    // ---- gallery navigation ----
+    const galleryPositions = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0};
+    const galleryCounts = 3;
+
+    function updateGalleryDots(productId) {
+      const dotsContainer = document.getElementById('dots' + productId);
+      if (!dotsContainer) return;
+      const dots = dotsContainer.querySelectorAll('span');
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === galleryPositions[productId]);
+      });
+    }
+
+    function setGallery(productId, index) {
+      if (index < 0 || index >= galleryCounts) return;
+      galleryPositions[productId] = index;
+      const container = document.getElementById('gallery' + productId);
+      if (container) {
+        container.style.transform = `translateX(-${index * 100}%)`;
+      }
+      updateGalleryDots(productId);
+    }
+
+    function moveGallery(productId, direction) {
+      let newIndex = galleryPositions[productId] + direction;
+      if (newIndex < 0) newIndex = galleryCounts - 1;
+      if (newIndex >= galleryCounts) newIndex = 0;
+      setGallery(productId, newIndex);
+    }
+
+    // expose functions globally for inline onclick
+    window.moveGallery = moveGallery;
+    window.setGallery = setGallery;
   </script>
 </body>
 </html>
